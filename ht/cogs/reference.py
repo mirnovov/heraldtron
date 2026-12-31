@@ -12,16 +12,6 @@ class HeraldryReference(utils.MeldedCog, name = "Reference", category = "Heraldr
 		self.bot = bot
 
 	@commands.hybrid_command(
-		name = "as",
-		help = "Finds the results of `coat of arms [query]` using Google Images.",
-		aliases = ("armssearch",)
-	)
-	@app_commands.describe(query = "The search query to use.")
-	@utils.trigger_typing
-	async def armssearch(self, ctx, *, query):
-		await services.gis(ctx, "coat of arms " + query)
-
-	@commands.hybrid_command(
 		help = "Looks up terms in Finto HERO and Parker's or Elvin's heraldic dictionaries.",
 		aliases = ("finto", "hero", "luh", "ontology", "he", "lu", "define", "def")
 	)

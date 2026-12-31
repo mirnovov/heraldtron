@@ -76,12 +76,6 @@ class MiscStuff(utils.MeldedCog, name = "Miscellaneous", category = "Other", lim
 			f"The `distribute` function generates a competition distribution."
 		)
 
-	@commands.hybrid_command(help = "Conducts a search using Google Images.", aliases = ("img", "gi"))
-	@app_commands.describe(query = "The search query to use.")
-	@utils.trigger_typing
-	async def imgsearch(self, ctx, *, query):
-		await services.gis(ctx, "" + query)
-
 	@commands.hybrid_command(
 		help = "Chooses a random number.\n"
 		" By default, this is out of 6, but another value can be specified.",

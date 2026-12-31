@@ -9,15 +9,6 @@ class VexStuff(utils.MeldedCog, name = "Vexillology", category = "Vexillology"):
 		self.bot = bot
 
 	@commands.hybrid_command(
-		help = "Finds the results of `flag [query]` using Google Images.",
-		aliases = ("flagsearch",)
-	)
-	@app_commands.describe(query = "The search query to use.")
-	@utils.trigger_typing
-	async def fs(self, ctx, *, query):
-		await services.gis(ctx, "flag " + query)
-
-	@commands.hybrid_command(
 		help = "Illustrates flags using DrawShield.\nNote that DrawShield does not support"
 			   " all possible flags, and the vexillological functionality is still in early"
 			   " development. Code © Karl Wilcox",

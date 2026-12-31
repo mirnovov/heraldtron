@@ -5,50 +5,6 @@ from datetime import datetime, timezone, timedelta
 from xml.etree import ElementTree
 from . import utils, views
 
-async def gis(ctx, query):
-	IMAGE_NUM = 10
-	params = urllib.parse.urlencode({
-		"key": ctx.bot.conf["GCS_TOKEN"],
-		"q": query,
-		"cx": ctx.bot.conf["GCS_CX"],
-		"searchType": "image",
-		"safe": "off",
-		"num": IMAGE_NUM
-	})
-
-	search = await utils.get_json(ctx.bot.session, f"https://www.googleapis.com/customsearch/v1?{params}")
-
-	if search == None: raise utils.CustomCommandError(
-		"Invalid HTTP search request",
-		"The image search API returned an incorrect HTTP request."
-		"This might be caused by the search amount exceeding the maximum quota."
-	)
-	elif "items" not in search: raise utils.CustomCommandError(
-		"Search has no results",
-		"The search returned no images. Check that what you are looking for exists."
-	)
-
-	def image_result(item):
-		url = discord.utils.escape_markdown(item["image"]["contextLink"])
-		gallery = ui.MediaGallery()
-		gallery.add_item(media = item["link"])
-		
-		items = [
-			ui.TextDisplay(
-				f"### Results for \"{query}\"\n"
-				f"[{item['title']}]({url})"
-			),
-			gallery
-		]
-		return items
-
-	pages = tuple(image_result(page) for page in search["items"])
-	await views.Navigator(
-		ctx, 
-		pages,
-		header = f":frame_photo: Google image search",
-	).run()
-
 async def ds(session, blazon, drawn_kind):
 	blazon_out = urllib.parse.quote(blazon)
 	results = await utils.get_json(session, f"https://drawshield.net/include/drawshield.php?blazon={blazon_out}&outputformat=json")
